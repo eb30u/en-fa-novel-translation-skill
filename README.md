@@ -9,7 +9,9 @@
 
 A ready-to-use agent skill for translating English novels, light novels,
 and web novels into natural Persian, with explicit tone modes, locked
-glossaries, per-character voice profiles, and a three-round QA pass.
+glossaries, per-character voice profiles and address matrices,
+inner-thought/telepathy/system-window markers, tense-trap checks, and
+a three-round QA pass plus a final whole-book unification scan.
 
 ## چطور استفاده کنم؟
 
@@ -47,21 +49,31 @@ git clone https://github.com/eb30u/en-fa-novel-translation-skill.git
 
 ## داخل ریپو چیست؟
 
-- `SKILL.md` — خود اسکیل؛ کامل و خودبسنده. قواعد لحن، تو/شما،
-  پسوندهای احترام ژاپنی، اصطلاح و طنز و فحش، اقلام فرهنگی، نحو و
-  نقطه‌گذاری فارسی، گردش‌کار جلد کامل و بازبینی سه‌دوره‌ای.
+- `SKILL.md` — خود اسکیل؛ کامل و خودبسنده. قواعد لحن (از جمله
+  «نیمه‌کتابی نیمه‌محاوره‌ای، بیشتر محاوره‌ای» و فعل شکسته خطاب
+  مؤدبانه)، تو/شما و ماتریس خطاب، پسوندهای احترام ژاپنی/کره‌ای/چینی،
+  نشانگر فکر درونی و تله‌پاتی و پنجره سیستم، اصطلاح و طنز و فحش،
+  اقلام فرهنگی، نحو و زمان‌های دام‌دار و نقطه‌گذاری فارسی، گردش‌کار
+  جلد کامل و بازبینی سه‌دوره‌ای با اسکن نهایی یکدست‌سازی.
 - `AGENTS.md` — اشاره‌گر کوتاه برای ایجنت‌هایی که `AGENTS.md` می‌خوانند.
 - `templates/` — قالب آماده راهنمای پروژه، واژه‌نامه قفل‌شده، پروفایل
   صدای شخصیت‌ها و یادداشت تصمیم‌ها.
 - `references/examples.md` — مثال‌های انگلیسی به فارسی، درست و غلط.
 - `references/qa-checklist.md` — چک‌لیست بازبینی سه‌دوره‌ای.
 - `scripts/check_translation.py` — اسکن مکانیکی متن فارسی: شمار و
-  توالی پاراگراف‌های شماره‌دار، نشانگر تصویر، اسم لاتین جامانده،
-  ی/ک عربی، گیومه راست‌خطی و بسته‌نشده، عبارت‌های ترجمه‌زده.
+  توالی پاراگراف، نشانگر تصویر، اسم لاتین جامانده، ی/ک عربی، گیومه
+  راست‌خطی و بسته‌نشده، نیم‌فاصله خراب («می شود»، «کتاب ها»)،
+  سه‌نقطه ناهماهنگ، رومیزی پسوند احترام، جای‌نگهدار و عبارت‌های
+  ترجمه‌زده؛ با `--forbidden` واریانت‌های ممنوع واژه‌نامه را هم در
+  کل متن شکار می‌کند و با `--json` خروجی ساخت‌یافته می‌دهد.
+- `tests/` — تست‌های اسکریپت اسکن:
+  `python3 -m unittest discover tests`
+- `CHANGELOG.md` — تاریخچه نسخه‌ها.
 
 ```bash
 python3 scripts/check_translation.py fa/ch01.md
 python3 scripts/check_translation.py --source src/ch01.md fa/ch01.md
+python3 scripts/check_translation.py --forbidden variants.txt fa/*.md
 ```
 
 ## نکته
