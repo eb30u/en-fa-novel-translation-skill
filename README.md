@@ -1,17 +1,18 @@
-# اسکیل ترجمه ناول انگلیسی به فارسی
+# ترجمهٔ ناول از انگلیسی به فارسی
 
-## English → Persian Novel Translation Skill
+یک جمله را به سه لحن بخوانید. در نسخهٔ محاوره‌ای «باران» به «بارون» تبدیل می‌شود. در روایت ادبی، «از صبح» جای خودش را به «از بامداد» می‌دهد. این اسکیل به ایجنت کمک می‌کند انتخاب شما را در طول فصل‌ها حفظ کند.
 
-یک اسکیل آماده برای ایجنت‌های هوش مصنوعی (Muse، Codex، Cursor و هر
-ایجنت دیگری که فایل `SKILL.md` یا `AGENTS.md` می‌خواند) تا ناول،
-لایت‌ناول و وب‌ناول انگلیسی را به فارسی طبیعی ترجمه کنند؛ فارسی‌ای که
-مثل رمان فارسی خوانده شود، نه مثل متن ترجمه‌شده.
+<img src="docs/images/three-voices.png" width="100%" alt="نمونهٔ ترجمهٔ یک جمله دربارهٔ باران به سه لحن متعادل، محاوره‌ای و ادبی">
 
-A ready-to-use agent skill for translating English novels, light novels,
-and web novels into natural Persian, with explicit tone modes, locked
-glossaries, per-character voice profiles and address matrices,
-inner-thought/telepathy/system-window markers, tense-trap checks, and
-a three-round QA pass plus a final whole-book unification scan.
+[نمونه‌های بیشتر](references/examples.md) · [دستورالعمل اسکیل](SKILL.md) · [الگوهای پروژه](templates/) · [بازبینی ترجمه](references/qa-checklist.md)
+
+## پیش از فصل اول
+
+- اگر جلد قبلی را دارید، نمونه‌ای از آن را همراه متن انگلیسی بدهید.
+- لحن روایت و شکل گفت‌وگوها را مشخص کنید. نام شخصیت‌ها و اصطلاحات ثابت را در واژه‌نامه ثبت کنید.
+- برای هر فصل، متن فارسی و یادداشت تصمیم‌های ترجمه را جدا تحویل بگیرید.
+
+**English → Persian Novel Translation Skill** works with agents that read `SKILL.md` or `AGENTS.md`, including Muse, Codex and Cursor. It tracks character voices, forms of address, dialogue and internal thoughts across chapters.
 
 ## چطور استفاده کنم؟
 
